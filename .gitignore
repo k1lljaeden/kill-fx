@@ -1,0 +1,19 @@
+# системные
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# редакторы
+.vscode/
+.idea/
+
+# python
+__pycache__/
+*.pyc
+
+# node / сборка
+node_modules/
+dist/
+
+# временные файлы распознавания
+killfx_*.json

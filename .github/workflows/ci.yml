@@ -1,0 +1,26 @@
+name: Проверка
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Синтаксис JavaScript
+        run: |
+          node --check killFx/js/main.js
+          node --check killFx/js/presets.js
+          node --check killFx/js/CSInterface.js
+          cp killFx/jsx/host.jsx /tmp/host.js && node --check /tmp/host.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Синтаксис Python
+        run: python -m py_compile killFx/py/transcribe.py

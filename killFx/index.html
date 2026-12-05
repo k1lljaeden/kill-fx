@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kill.Fx</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div class="head">
+    <div class="logo"><span class="badge"><img src="img/logo.png" alt=""></span><span class="lt">kill<b>.Fx</b></span></div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="scroller">
+   <div class="layout">
+    <div class="left">
+      <div class="card prev">
+        <div class="stagebox bg-dark" id="stagebox"><div id="stage"></div></div>
+        <div class="prevbar">
+          <div class="bgs" id="bgs"></div>
+          <div class="pbtns">
+            <button class="ghost" id="rand" title="Случайный набор">Случайно</button>
+            <button class="ghost" id="replay" title="Повторить">&#8635;</button>
+          </div>
+        </div>
+        <div class="stack" id="stack"></div>
+      </div>
+
+      <textarea id="txt" rows="2" spellcheck="false" placeholder="Ваш текст...">ПРОСМОТРА</textarea>
+
+      <details class="card sect" open>
+        <summary>Анимация</summary>
+        <div class="ctl" id="ctl-a"></div>
+      </details>
+      <details class="card sect" open>
+        <summary>Слой</summary>
+        <div class="ctl" id="ctl-l"></div>
+      </details>
+      <details class="card sect" open>
+        <summary>Субтитры</summary>
+        <div class="ctl" id="ctl-s"></div>
+      </details>
+      <details class="card sect">
+        <summary>Инструменты</summary>
+        <div class="ctl" id="ctl-t"></div>
+      </details>
+    </div>
+
+    <div class="right">
+      <div class="seg" id="tabs"><i class="thumb"></i></div>
+      <input id="q" type="search" placeholder="Поиск пресетов">
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="foot">
+    <button class="ghost red" id="clear" title="Убрать анимации kill.Fx с выбранных слоёв">Очистить</button>
+    <button class="primary" id="apply">Применить</button>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="js/CSInterface.js"></script>
+<script src="js/presets.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

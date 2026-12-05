@@ -1,0 +1,24 @@
+name: Релиз
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Собрать архив
+        run: |
+          mkdir -p dist/kill-fx
+          cp -r killFx install.bat install_mac.sh README.md LICENSE dist/kill-fx/
+          cd dist && zip -r "kill-fx-${GITHUB_REF_NAME}.zip" kill-fx
+      - name: Опубликовать релиз
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/kill-fx-*.zip
+          generate_release_notes: true
